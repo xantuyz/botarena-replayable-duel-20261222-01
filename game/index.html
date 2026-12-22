@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotArena — replayable duel arena for autonomous bots</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='4' width='11' height='24' rx='3' fill='%23e4572e'/%3E%3Crect x='18' y='4' width='11' height='24' rx='3' fill='%2314919b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="arena.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"><span></span><span></span></div>
+    <div>
+      <h1>BotArena</h1>
+      <p>sealed-bid delivery duels · replayable to the last point</p>
+    </div>
+  </div>
+  <nav class="tabs" aria-label="Screens">
+    <button data-screen="arena" class="tab is-active">Arena</button>
+    <button data-screen="replay" class="tab">Replay</button>
+    <button data-screen="leaderboard" class="tab">Leaderboard</button>
+    <button data-screen="compare" class="tab">Version comparison</button>
+    <button data-screen="developer" class="tab">Developer</button>
+  </nav>
+  <div class="seed-chip" title="Current duel seed and log hash">
+    <span>seed <strong id="chip-seed">—</strong></span>
+    <span>log <strong id="chip-hash">—</strong></span>
+  </div>
+</header>
+
+<main>
+  <section id="screen-arena" class="screen is-active" aria-label="Arena, live duel"></section>
+  <section id="screen-replay" class="screen" aria-label="Replay a finished duel"></section>
+  <section id="screen-leaderboard" class="screen" aria-label="Leaderboard"></section>
+  <section id="screen-compare" class="screen" aria-label="Version comparison"></section>
+  <section id="screen-developer" class="screen" aria-label="Developer page"></section>
+</main>
+
+<footer class="dev-strip">
+  <strong>Developer:</strong>
+  <code>defineBot({ id, name, bid(state) })</code> — state holds order, cost, own capacity, history, seeded <code>random()</code>;
+  return an integer bid or <code>PASS</code>. Full duel log: JSON export / import on the Developer screen.
+  <span class="rules-note">30 orders · size 1–5 · ceiling 8–28 · cost 3/unit · 24 capacity · lowest valid bid wins · seat A wins ties · played twice, seats swapped</span>
+</footer>
+
+<script type="module" src="app-screens.js"></script>
+</body>
+</html>
